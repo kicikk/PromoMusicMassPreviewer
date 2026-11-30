@@ -2,6 +2,18 @@
 
 Newest first. Download: [latest release](https://github.com/kicikk/PromoMusicMassPreviewer/releases/latest).
 
+## v20261130_b6.4 - 2026-11-30
+
+- **Choose where YES puts the file.** New **YES ->** row in the panel, under the rating
+  buttons: the `selected` subfolder (default), **any folder you pick** (e.g. your DJ library
+  or another drive), or **Don't move**. The chosen folder is remembered.
+- If that folder is unavailable (e.g. an unplugged drive), the file stays where it is, the
+  YES mark is still saved and you get a message.
+- **Auto-cull is now called Auto-mode.** Same switch, same behaviour; hover over it for
+  a short description. Stream Deck buttons and settings keep working unchanged.
+- Pressing YES again on a track that is already in the target folder no longer renames it
+  to "Track (1)".
+
 ## v20261117_b6.3 - 2026-11-17
 
 - **BPM and key for every track**, e.g. `124 BPM  5A` (Camelot), in the panel, the corner

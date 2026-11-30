@@ -12,7 +12,7 @@ globalnymi skrótami albo z panelu.
 
 Windows 10/11, 64-bit.
 
-1. Pobierz `Promo_Music_Mass_Previewer_v20261117_b6.3.exe` z
+1. Pobierz `Promo_Music_Mass_Previewer_v20261130_b6.4.exe` z
    [Releases](https://github.com/kicikk/PromoMusicMassPreviewer/releases/latest).
 2. Włóż go do osobnego folderu, np. `Dokumenty\Promo Music Mass Previewer`. Program
    trzyma ustawienia (`config.json`) i plik logu obok `.exe`, więc folder musi być
@@ -88,14 +88,18 @@ Od góry:
 - `Jump to drop` - skok do najbliższego dropu względem aktualnej pozycji.
 - `Listen in full` - wyłącza skip dla tego jednego utworu (słuchasz w całości).
 - **Tryb skanowania**: `Standard / Shorter / Longer / Middle` - patrz punkt 3.
-- **Oceny**: `YES` (zachowaj), `MAYBE`, `NO -> Trash` (do Kosza) + liczniki.
-- **Auto-cull** (przełącznik po prawej) - patrz punkt 6.
+- **Oceny**: `YES` (zachowaj), `MAYBE`, `NO` (do `to_delete`) + liczniki.
+- **Auto-mode** (przełącznik po prawej; po najechaniu myszką pokazuje krótki opis) -
+  patrz punkt 6.
+- **YES ->** - dokąd YES przenosi plik: `Subfolder: selected`, wskazany folder albo
+  `Don't move` - patrz punkt 5.
 - **Volume** - głośność.
 - **Queue** - lista utworów. Podwójny klik = przeskok do danego utworu. Pole filtra
   nad listą zawęża ją do wpisów, których nazwa zawiera wpisany tekst (na żywo, bez
   rozróżniania wielkości liter). „x" wewnątrz pola (lub Esc) czyści filtr. Filtr
   zmienia tylko widok - kolejność grania i oceny bez zmian.
-- Dół: `Folder...` (zmiana folderu), `Purge deleted` (opróżnienie folderu to_delete).
+- Dół: `Folder...` (zmiana folderu), `Spotify...` (tryb Spotify), `Purge deleted`
+  (opróżnienie folderu to_delete).
   (Zbiorcze `Sort` i `Delete NO` są w menu zasobnika - patrz punkt 5.)
 
 Zamknięcie okna (X) zamyka całą aplikację. Żeby tylko schować panel (a grać dalej
@@ -141,8 +145,18 @@ tego miejsca i normalnie skipuje do przodu (nie cofa się).
 
 ## 5. Ocenianie i segregacja
 
-- **YES** - zachowujesz. Jeśli włączone `move_on_yes`, plik od razu trafia do
-  podfolderu `selected`.
+- **YES** - zachowujesz. Domyślnie plik od razu trafia do podfolderu `selected`.
+  Dokąd trafia, ustawiasz w panelu, w wierszu **YES ->** pod przyciskami ocen (w polskiej
+  wersji interfejsu: TAK ->):
+  - **Subfolder: selected** (Podfolder) - podfolder słuchanego folderu (domyślnie),
+  - **Choose folder...** (Wybierz folder...) - dowolny wskazany folder, np. biblioteka
+    DJ-ska albo inny dysk. Program go zapamiętuje; od tej pory jest na liście jako
+    **Folder: ...**,
+  - **Don't move** (Nie przenoś) - YES tylko oznacza utwór, plik zostaje na miejscu.
+
+  Jeśli wybrany folder jest niedostępny (np. odłączony dysk), plik zostaje na
+  miejscu, ocena YES i tak się zapisuje, a program pokazuje komunikat. Folder
+  wskazany wewnątrz słuchanego folderu nie jest skanowany jako nowe utwory.
 - **MAYBE** - oznaczenie pośrednie (też liczone jako zachowane).
 - **NO** - odrzucasz. Przy włączonym `delete_on_no` (domyślnie), plik jest od razu usuwany
   (patrz „Jak działa kasowanie" niżej).
@@ -165,7 +179,7 @@ zapisie Camelot (np. `8A` = A-moll, `8B` = C-dur), używanym do miksowania harmo
   analizowany z wyprzedzeniem). Wymagają włączonego inteligentnego skipu (`smart_skip`,
   domyślnie włączony). W trybie Spotify niedostępne - Spotify nie udostępnia dźwięku.
 
-Uwaga: przy domyślnych ustawieniach YES od razu idzie do `selected`, a NO / auto-cull
+Uwaga: przy domyślnych ustawieniach YES od razu idzie do `selected`, a NO / Auto-mode
 do `to_delete` - więc większość segregacji dzieje się w trakcie oceniania. Poniższe
 akcje zbiorcze są tylko dla resztek (np. MAYBE) albo gdy wyłączysz natychmiastowe
 akcje. Są w menu zasobnika (prawy klik na ikonie):
@@ -181,15 +195,15 @@ Na dole panelu:
 Ustawiane przez `delete_mode` w konfiguracji:
 
 - `folder` (domyślny, najbezpieczniejszy) - nic nie ginie od razu. NO, `Delete NO`
-  i auto-cull PRZENOSZĄ plik do podfolderu `to_delete` (tworzony, jeśli brak). Pliki
+  i Auto-mode PRZENOSZĄ plik do podfolderu `to_delete` (tworzony, jeśli brak). Pliki
   po prostu tam czekają. Żeby je naprawdę skasować, klikasz `Purge deleted`
   (przycisk pokazuje licznik, np. `Purge deleted (12)`) albo kasujesz folder ręcznie
   w Eksploratorze. `Purge deleted` prosi o potwierdzenie i wysyła zawartość
   do Kosza (odwracalne).
-- `recycle` - stare zachowanie: NO / Delete NO / auto-cull lecą od razu do Kosza
+- `recycle` - stare zachowanie: NO / Delete NO / Auto-mode lecą od razu do Kosza
   (albo trwale, jeśli `delete_to_recycle_bin` jest false).
 
-Sens trybu `folder`: jeśli podczas auto-cull odejdziesz od komputera i zapomnisz
+Sens trybu `folder`: jeśli podczas Auto-mode odejdziesz od komputera i zapomnisz
 zapauzować, nic nie przepada - utwory tylko zbierają się w `to_delete` i możesz je
 przywrócić, przenosząc z powrotem.
 
@@ -197,9 +211,9 @@ W każdym przypadku wpis na playliście zostaje (czerwony = skasowany), nie znik
 
 ---
 
-## 6. Auto-cull - tryb agresywnego odsiewania (UWAGA)
+## 6. Auto-mode - tryb agresywnego odsiewania (UWAGA)
 
-![Auto-cull](docs/panel_autocull.png)
+![Auto-mode](docs/panel_autocull.png)
 
 Do masowego czyszczenia. Po włączeniu: utwór, którego NIE zachowasz (YES albo
 MAYBE), jest usuwany przy przejściu dalej (Next albo gdy player sam przejdzie do
@@ -207,16 +221,16 @@ następnego). Założenie: brak akcji = nie podoba się. Żeby coś zostawić, m
 świadomie kliknąć YES.
 
 Przy domyślnym `delete_mode: folder` „usuwany" znaczy przeniesiony do folderu
-`to_delete` - więc nawet jeśli zostawisz włączony auto-cull bez nadzoru, nic nie
+`to_delete` - więc nawet jeśli zostawisz włączony Auto-mode bez nadzoru, nic nie
 przepada, dopóki nie klikniesz `Purge deleted`. Baner pokazuje rzeczywisty cel.
 
 Tryb jest WYRAŹNIE oznaczony:
 - czerwony baner na górze panelu,
-- nakładka w rogu robi się czerwona z dopiskiem `[AUTO-CULL]`.
+- nakładka w rogu robi się czerwona z dopiskiem `[AUTO-MODE]`.
 
 Włączenie (przełącznik w panelu) wymaga potwierdzenia. Domyślnie wyłączone.
 
-Ważne: auto-cull kasuje tylko od aktualnej pozycji w przód. Wszystko, co było w
+Ważne: Auto-mode kasuje tylko od aktualnej pozycji w przód. Wszystko, co było w
 playliście PRZED momentem włączenia, jest chronione i nie zostanie skasowane -
 nawet jeśli się do tego cofniesz.
 
@@ -299,11 +313,12 @@ Najważniejsze:
 | snippet_sec / gap_sec | długość próbki / przeskok (tryb Standard) |
 | drop_lead_sec | ile sekund przed dropem ustawia się marker (domyślnie 4) |
 | move_on_yes / yes_dir | YES przenosi plik do podfolderu (domyślnie "selected") |
+| yes_target / yes_custom_dir | "subfolder" (yes_dir) lub "custom" (yes_custom_dir, dowolny folder) - ustawiane w panelu |
 | delete_on_no | NO usuwa bieżący plik od razu (wg delete_mode; domyślnie true) |
 | delete_mode | "folder" (przenieś do to_delete, domyślnie) lub "recycle" (od razu) |
 | to_delete_dir | nazwa folderu miękkiego kasowania (domyślnie "to_delete") |
 | delete_to_recycle_bin | true = Kosz (odwracalne), false = trwale |
-| auto_cull | tryb agresywnego odsiewania (domyślnie false) |
+| auto_cull | Auto-mode - agresywne odsiewanie (domyślnie false) |
 | skip_marked | pomijaj utwory już ocenione w poprzednich sesjach |
 | overlay_corner / overlay_margin | pozycja nakładki |
 | notifications | powiadomienia Windows przy ocenie (domyślnie false) |
@@ -381,7 +396,7 @@ utworów na artystę.
 - **Cudzych playlist nie da się odczytać** - Spotify odmawia nawet przy publicznych.
   Dostępne są tylko własne. Obejście: otwórz playlistę w kliencie Spotify, zaznacz
   utwory, „Dodaj do playlisty" i wskaż previewerowi swoją kopię.
-- Operacje na plikach (segregacja do podfolderów, kasowanie, auto-cull, eksport M3U)
+- Operacje na plikach (segregacja do podfolderów, kasowanie, Auto-mode, eksport M3U)
   są w trybie Spotify wyłączone - nie ma pliku do ruszenia. Oceny i tak zapisują się
   w CSV.
 - Pierwsze wczytanie dużej dyskografii trwa ~20 sekund, potem jest brane z cache

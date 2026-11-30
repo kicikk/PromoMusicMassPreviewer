@@ -9,16 +9,16 @@ by [proggcast.pl](https://www.proggcast.pl) ·
 
 The player runs in the background, skips intros and outros, and plays short samples
 through each track, landing a few seconds before every drop. You keep working and rate
-with global hotkeys: **YES** moves the file to `selected`, **NO** moves it to
-`to_delete`, and the next track starts. With Spotify Premium you can preview an
+with global hotkeys: **YES** moves the file to `selected` (or any folder you choose,
+e.g. your DJ library), **NO** moves it to `to_delete`, and the next track starts. With Spotify Premium you can preview an
 artist's whole discography, an album or a playlist the same way.
 
-**[Download Promo_Music_Mass_Previewer_v20261117_b6.3.exe](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261117_b6.3/Promo_Music_Mass_Previewer_v20261117_b6.3.exe)**
+**[Download Promo_Music_Mass_Previewer_v20261130_b6.4.exe](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261130_b6.4/Promo_Music_Mass_Previewer_v20261130_b6.4.exe)**
 
-Current version: **v20261117_b6.3** (2026-11-17) · Windows 10/11, 64-bit, a single `.exe`,
+Current version: **v20261130_b6.4** (2026-11-30) · Windows 10/11, 64-bit, a single `.exe`,
 no installation · [What's new](CHANGELOG.md) · [All releases](https://github.com/kicikk/PromoMusicMassPreviewer/releases)
 
-**macOS (beta):** [Apple Silicon (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261117_b6.3/Promo_Music_Mass_Previewer_v20261117_b6.3_mac_arm64.dmg) · [Intel (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261117_b6.3/Promo_Music_Mass_Previewer_v20261117_b6.3_mac_x86_64.dmg) - see [macOS notes](MAC.md) before the first launch.
+**macOS (beta):** [Apple Silicon (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261130_b6.4/Promo_Music_Mass_Previewer_v20261130_b6.4_mac_arm64.dmg) · [Intel (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261130_b6.4/Promo_Music_Mass_Previewer_v20261130_b6.4_mac_x86_64.dmg) - see [macOS notes](MAC.md) before the first launch.
 
 ## Features
 
@@ -32,7 +32,7 @@ no installation · [What's new](CHANGELOG.md) · [All releases](https://github.c
 - **Global hotkeys** that work while the window is hidden, plus an always-on-top,
   click-through "now playing" overlay.
 - **Sorting as you rate**: ratings go to a CSV file, files move to folders right away.
-- **Auto-cull** for mass cleanup: anything you don't keep goes to `to_delete`, and
+- **Auto-mode** for mass cleanup: anything you don't keep goes to `to_delete`, and
   nothing is destroyed until you purge it yourself.
 - **Stream Deck** control through a local HTTP command channel.
 - **Spotify mode** (Premium): an artist's discography, an album or a playlist, without
@@ -43,7 +43,7 @@ Formats: mp3, wav, flac, ogg, aiff, m4a.
 
 ## Getting started
 
-1. Download `Promo_Music_Mass_Previewer_v20261117_b6.3.exe` from
+1. Download `Promo_Music_Mass_Previewer_v20261130_b6.4.exe` from
    [Releases](https://github.com/kicikk/PromoMusicMassPreviewer/releases/latest).
 2. Put it in a folder of its own, e.g. `Documents\Promo Music Mass Previewer`. The app
    keeps its settings (`config.json`) next to the exe, so the folder must be writable
@@ -110,16 +110,17 @@ the release here, so you can always tell which one you have.
 Szybkie przesłuchiwanie dużych ilości muzyki promo. Player gra w tle, sam pomija
 intro i outro, gra krótkie próbki przez cały utwór (z wejściem kilka sekund przed
 każdym dropem), a Ty oceniasz globalnymi skrótami: **YES** przenosi plik do
-`selected`, **NO** do `to_delete`. Przy każdym utworze widzisz jego BPM i tonację
+`selected` (albo do dowolnego wskazanego folderu, np. biblioteki DJ-skiej), **NO** do
+`to_delete`. Przy każdym utworze widzisz jego BPM i tonację
 (zapis Camelot), zapisywane też w pliku ocen. Z kontem Spotify Premium tak samo
 przesłuchasz całą dyskografię artysty, album albo playlistę.
 
-**[Pobierz Promo_Music_Mass_Previewer_v20261117_b6.3.exe](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261117_b6.3/Promo_Music_Mass_Previewer_v20261117_b6.3.exe)**
+**[Pobierz Promo_Music_Mass_Previewer_v20261130_b6.4.exe](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261130_b6.4/Promo_Music_Mass_Previewer_v20261130_b6.4.exe)**
 
-Aktualna wersja: **v20261117_b6.3** (2026-11-17) · Windows 10/11, 64-bit, jeden plik `.exe`,
+Aktualna wersja: **v20261130_b6.4** (2026-11-30) · Windows 10/11, 64-bit, jeden plik `.exe`,
 bez instalacji · [Co nowego](CHANGELOG.md) · [Wszystkie wydania](https://github.com/kicikk/PromoMusicMassPreviewer/releases)
 
-**macOS (beta, jeszcze nietestowana na prawdziwym Macu):** [Apple Silicon (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261117_b6.3/Promo_Music_Mass_Previewer_v20261117_b6.3_mac_arm64.dmg) · [Intel (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261117_b6.3/Promo_Music_Mass_Previewer_v20261117_b6.3_mac_x86_64.dmg) - przed pierwszym uruchomieniem zajrzyj do [MAC.md](MAC.md#po-polsku).
+**macOS (beta, jeszcze nietestowana na prawdziwym Macu):** [Apple Silicon (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261130_b6.4/Promo_Music_Mass_Previewer_v20261130_b6.4_mac_arm64.dmg) · [Intel (.dmg)](https://github.com/kicikk/PromoMusicMassPreviewer/releases/download/v20261130_b6.4/Promo_Music_Mass_Previewer_v20261130_b6.4_mac_x86_64.dmg) - przed pierwszym uruchomieniem zajrzyj do [MAC.md](MAC.md#po-polsku).
 
 **Pierwsze uruchomienie:** włóż `.exe` do osobnego folderu (np.
 `Dokumenty\Promo Music Mass Previewer` - program trzyma ustawienia obok siebie),

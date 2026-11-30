@@ -12,7 +12,7 @@ own thing and react with global hotkeys or from the panel.
 
 Windows 10/11, 64-bit.
 
-1. Download `Promo_Music_Mass_Previewer_v20261117_b6.3.exe` from
+1. Download `Promo_Music_Mass_Previewer_v20261130_b6.4.exe` from
    [Releases](https://github.com/kicikk/PromoMusicMassPreviewer/releases/latest).
 2. Put it in a folder of its own, e.g. `Documents\Promo Music Mass Previewer`. The app
    keeps its settings (`config.json`) and a log file next to the exe, so the folder
@@ -86,14 +86,18 @@ From the top:
 - `Jump to drop` - jumps to the nearest drop relative to the current position.
 - `Listen in full` - turns off skipping for this one track (plays it whole).
 - **Scan mode**: `Standard / Shorter / Longer / Middle` - see section 3.
-- **Marks**: `YES` (keep), `MAYBE`, `NO -> Trash` + counters.
-- **Auto-cull** (switch on the right) - see section 6.
+- **Marks**: `YES` (keep), `MAYBE`, `NO` (to `to_delete`) + counters.
+- **Auto-mode** (switch on the right; hover over it for a short description) - see
+  section 6.
+- **YES ->** - where YES puts the file: `Subfolder: selected`, a folder you choose, or
+  `Don't move` - see section 5.
 - **Volume**.
 - **Queue** - track list. Double-click = jump to that track. The filter box above the
   list narrows it to entries whose filename contains the typed text (live,
   case-insensitive). The "x" inside the box (or Esc) clears the filter. Filtering only
   changes what is shown - playback order and marks are unchanged.
-- Bottom: `Folder...` (change folder), `Purge deleted` (empty the to_delete folder).
+- Bottom: `Folder...` (change folder), `Spotify...` (Spotify mode), `Purge deleted`
+  (empty the to_delete folder).
   (Batch `Sort` and `Delete NO` live in the tray menu now - see section 5.)
 
 Closing the window (X) quits the whole app. To only hide the panel (and keep
@@ -140,8 +144,17 @@ that spot and skips forward normally (it does not jump backward).
 
 ## 5. Marking and sorting
 
-- **YES** - keep it. If `move_on_yes` is enabled, the file is moved to the
-  `selected` subfolder immediately.
+- **YES** - keep it. By default the file is moved to the `selected` subfolder
+  immediately. Where it goes is set in the panel, in the **YES ->** row under the
+  rating buttons:
+  - **Subfolder: selected** - a subfolder of the folder you are listening to (default),
+  - **Choose folder...** - any folder you pick, e.g. your DJ library or another
+    drive. The app remembers it; from then on it is on the list as **Folder: ...**,
+  - **Don't move** - YES only marks the track; the file stays where it is.
+
+  If the chosen folder is unavailable (e.g. an unplugged drive), the file stays in
+  place, the YES mark is still saved and you get a message. A folder you choose
+  inside the folder you are listening to is not scanned as new tracks.
 - **MAYBE** - an in-between mark (also counts as kept).
 - **NO** - rejects it. With `delete_on_no` on (the default), the file is removed right away
   (see "How deleting works" below).
@@ -166,7 +179,7 @@ for harmonic mixing.
   analysed in advance). They need the smart skip on (`smart_skip`, on by default).
   Not available in Spotify mode - Spotify does not expose the audio.
 
-Note: with the defaults, YES already moves to `selected`, NO / auto-cull already move
+Note: with the defaults, YES already moves to `selected`, NO / Auto-mode already move
 to `to_delete` - so most sorting happens as you rate. The batch actions below are only
 for leftovers (e.g. MAYBE) or if you turned the immediate actions off. They live in the
 tray menu (right-click the tray icon):
@@ -182,15 +195,15 @@ On the panel bottom row:
 Set with `delete_mode` in the config:
 
 - `folder` (default, safest) - nothing is destroyed right away. NO, `Delete NO`
-  and auto-cull all MOVE the file into a `to_delete` subfolder (created if missing).
+  and Auto-mode all MOVE the file into a `to_delete` subfolder (created if missing).
   Files just sit there until you decide. To actually delete them, press
   `Purge deleted` (button shows the count, e.g. `Purge deleted (12)`) or delete the
   folder yourself in Explorer/Finder. `Purge deleted` asks for confirmation and
   sends the contents to the Recycle Bin (recoverable).
-- `recycle` - the old behavior: NO / Delete NO / auto-cull go straight to the
+- `recycle` - the old behavior: NO / Delete NO / Auto-mode go straight to the
   Recycle Bin (or permanently if `delete_to_recycle_bin` is false).
 
-The point of `folder` mode: if you walk away during auto-cull and forget to pause,
+The point of `folder` mode: if you walk away during Auto-mode and forget to pause,
 nothing is lost - the tracks only pile up in `to_delete` and you can recover them by
 moving them back.
 
@@ -198,25 +211,25 @@ In all cases the playlist entry stays (red = deleted), it does not disappear.
 
 ---
 
-## 6. Auto-cull - aggressive culling mode (CAUTION)
+## 6. Auto-mode - aggressive cleanup (CAUTION)
 
-![Auto-cull](docs/panel_autocull.png)
+![Auto-mode](docs/panel_autocull.png)
 
 For mass cleanup. Once enabled: any track you do NOT keep (YES or MAYBE) is removed
 when you move on (Next, or when the player advances by itself). The assumption: no
 action = you do not like it. To keep something, you must deliberately press YES.
 
 With the default `delete_mode: folder`, "removed" means moved to the `to_delete`
-folder - so even if you leave auto-cull running unattended, nothing is actually
+folder - so even if you leave Auto-mode running unattended, nothing is actually
 destroyed until you press `Purge deleted`. The banner shows the real destination.
 
 The mode is clearly marked:
 - a red banner at the top of the panel,
-- the corner overlay turns red with an `[AUTO-CULL]` tag.
+- the corner overlay turns red with an `[AUTO-MODE]` tag.
 
 Turning it on (the panel switch) requires confirmation. Off by default.
 
-Important: auto-cull only deletes from the current position forward. Everything that
+Important: Auto-mode only deletes from the current position forward. Everything that
 was in the playlist BEFORE you turned it on is protected and will not be deleted -
 even if you go back to it.
 
@@ -300,11 +313,12 @@ The `config.json` file lives next to the exe (tray menu -> Open config.json). Th
 | snippet_sec / gap_sec | sample length / skip (Standard mode) |
 | drop_lead_sec | seconds before the drop the marker is placed (default 4) |
 | move_on_yes / yes_dir | YES moves the file to a subfolder (default "selected") |
+| yes_target / yes_custom_dir | "subfolder" (yes_dir) or "custom" (yes_custom_dir, any folder) - set in the panel |
 | delete_on_no | NO removes the current file immediately (per delete_mode; default true) |
 | delete_mode | "folder" (move to to_delete, default) or "recycle" (straight delete) |
 | to_delete_dir | name of the soft-delete folder (default "to_delete") |
 | delete_to_recycle_bin | true = Recycle Bin (recoverable), false = permanent |
-| auto_cull | aggressive culling mode (default false) |
+| auto_cull | Auto-mode - aggressive cleanup (default false) |
 | skip_marked | skip tracks already rated in previous sessions |
 | overlay_corner / overlay_margin | overlay position |
 | notifications | Windows toasts on marking (default false) |
@@ -381,7 +395,7 @@ but with no completeness guarantee and a cap of 1000 tracks per artist.
   for public ones. Only your own are available. Workaround: open the playlist in the
   Spotify app, select the tracks, "Add to playlist" and point the previewer at your
   copy.
-- File operations (sorting into subfolders, deleting, auto-cull, M3U export) are off in
+- File operations (sorting into subfolders, deleting, Auto-mode, M3U export) are off in
   Spotify mode - there is no file to move. Your ratings are still recorded in the CSV.
 - The first load of a large discography takes ~20 seconds; after that it comes from
   the cache (see above).
